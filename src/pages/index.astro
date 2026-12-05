@@ -6,8 +6,6 @@ const persona = {
   subrol: "Desarrollador Full-Stack · Analista de Datos · Gestión de Proyectos",
   resumen:
     "Construyo sitios y aplicaciones web y convierto datos en información útil para tomar decisiones. Estoy en la etapa de grado de Ingeniería de Sistemas y tengo formación en gestión de proyectos con IA y PMBOK V8.",
-  correo: "jonymessinaldo2@gmail.com",
-  telefono: "+57 316 647 0619",
   ubicacion: "Santander, Colombia · Disponible para trabajo remoto",
   github: "https://github.com/verlon2020",
   cv: "/CV-Jhonathan-Rojas.pdf",
@@ -196,14 +194,19 @@ const anio = new Date().getFullYear();
         <div class="contacto reveal">
           <div>
             <div class="titulo-sec"><span>05</span><h2>Contacto</h2></div>
-            <p class="contacto-txt">¿Tienes una vacante o un proyecto? Escríbeme y te respondo pronto.</p>
+            <p class="contacto-txt">¿Tienes una vacante o un proyecto? Con gusto conversamos.</p>
           </div>
-          <ul class="datos">
-            <li><span>Correo</span><a href={`mailto:${persona.correo}`}>{persona.correo}</a></li>
-            <li><span>Teléfono</span><a href={`tel:${persona.telefono.replace(/\s/g, "")}`}>{persona.telefono}</a></li>
-            <li><span>GitHub</span><a href={persona.github} target="_blank" rel="noopener noreferrer">github.com/verlon2020</a></li>
-            <li><span>Hoja de vida</span><a href={persona.cv} download="CV-Jhonathan-Rojas.pdf">Descargar PDF</a></li>
-          </ul>
+          <div class="privado">
+            <p class="candado">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              Datos de contacto privados
+            </p>
+            <p class="privado-txt">Mi correo y mi teléfono están en la hoja de vida. Descárgala para contactarme.</p>
+            <div class="privado-acciones">
+              <a href={persona.cv} download="CV-Jhonathan-Rojas.pdf" class="btn btn-claro">Descargar CV</a>
+              <a href={persona.github} target="_blank" rel="noopener noreferrer" class="link link-claro">GitHub ↗</a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -386,12 +389,14 @@ const anio = new Date().getFullYear();
   }
   .contacto .titulo-sec { margin-bottom: 1rem; }
   .contacto-txt { color: #c9c9cf; max-width: 22rem; }
-  .datos { list-style: none; }
-  .datos li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-  .datos li:last-child { border-bottom: 0; }
-  .datos span { color: #9a9aa3; font-size: 0.9rem; }
-  .datos a { text-decoration: none; font-weight: 500; text-align: right; word-break: break-word; }
-  .datos a:hover { color: #e9b949; }
+  .privado { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius); padding: 1.6rem; }
+  .candado { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: #e9b949; font-size: 0.95rem; }
+  .privado-txt { margin-top: 0.6rem; color: #c9c9cf; font-size: 0.95rem; }
+  .privado-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-top: 1.4rem; }
+  .btn-claro { background: #fff; color: var(--ink); border-color: #fff; }
+  .btn-claro:hover { background: #e9b949; border-color: #e9b949; color: var(--ink); }
+  .link-claro { color: #e9b949; }
+  .link-claro:hover { color: #fff; }
 
   .pie { display: flex; justify-content: space-between; padding: 2rem 0 3rem; color: var(--soft); font-size: 0.85rem; }
 
@@ -417,8 +422,6 @@ const anio = new Date().getFullYear();
   }
   @media (max-width: 480px) {
     .wrap { width: calc(100% - 2rem); }
-    .datos li { flex-direction: column; gap: 0.2rem; }
-    .datos a { text-align: left; }
     .pie { flex-direction: column; gap: 0.3rem; }
   }
 </style>
